@@ -64,7 +64,7 @@ export default function Preloader() {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'radial-gradient(ellipse 60vw 50vh at 50% 40%, rgba(156,107,79,0.22) 0%, rgba(156,107,79,0) 60%)',
+                'radial-gradient(ellipse 60vw 50vh at 50% 40%, rgba(91, 30, 30,0.1) 0%, rgba(91, 30, 30,0) 60%)',
             }}
             animate={{
               backgroundPosition: ['50% 40%', '50% 60%', '50% 40%'],
@@ -90,7 +90,7 @@ export default function Preloader() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.9, ease: EASE_OUT_EXPO }}
             >
-              <Logo height={120} />
+              <Logo height={110} layout="stacked" />
             </motion.div>
 
             <motion.div

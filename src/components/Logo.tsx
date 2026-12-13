@@ -1,109 +1,96 @@
 type Props = {
   className?: string
+  /**
+   * Altura del isologo en px. El nombre escala en proporción a este valor.
+   */
   height?: number
   alt?: string
   /**
-   * 'svg' (default) renderiza el logo MS · INTERIOR DESIGN como SVG
-   * inline. Hereda color via currentColor para los trazos y texto;
-   * el punto del marco se mantiene en accent.
-   * 'text' renderiza solo el monograma "MS." tipográfico como
-   * variante mínima para espacios reducidos.
+   * 'horizontal' (default): isologo a la izquierda + nombre a la derecha.
+   *   Ideal para nav y footer.
+   * 'stacked': isologo arriba, nombre centrado debajo. Ideal para preloader.
+   * 'mark': solo el isologo, para espacios reducidos.
    */
-  variant?: 'svg' | 'text'
+  layout?: 'horizontal' | 'stacked' | 'mark'
+}
+
+/** Proporción del isologo trazado del manual de marca (340 × 361). */
+const MARK_RATIO = 340 / 361
+
+/**
+ * Isologo de la marca — vectorizado desde el manual de marca.
+ * Usa var(--accent) (Vino Profundo) como relleno.
+ */
+export function LogoMark({ height = 64, className = '' }: { height?: number; className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      width={height * MARK_RATIO}
+      height={height}
+      viewBox="0 0 340 361"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`block shrink-0 ${className}`}
+      fill="var(--accent)"
+    >
+      <path d="M0 0H100V165L38.5 113H0Z" />
+      <path d="M0 124H34L100 180V361H0Z" />
+      <path d="M226 94H340V293H240V103H226V213H156L135 195.5Z" />
+      <path d="M240 302H340V361H240Z" />
+    </svg>
+  )
 }
 
 export default function Logo({
   className = '',
   height = 64,
-  alt = 'Melany Santiesteban — MS Interior Design',
-  variant = 'svg',
+  alt = 'Melany Santiesteban — Portafolio',
+  layout = 'horizontal',
 }: Props) {
-  if (variant === 'text') {
+  if (layout === 'mark') {
     return (
-      <span
-        aria-label={alt}
-        className={`inline-flex items-baseline select-none text-ink ${className}`}
-        style={{ lineHeight: 0.85 }}
-      >
-        <span
-          className="font-display italic font-medium"
-          style={{ fontSize: `${height * 0.9}px`, letterSpacing: '-0.04em' }}
-        >
-          M
-        </span>
-        <span
-          className="font-display italic font-medium"
-          style={{ fontSize: `${height * 0.9}px`, letterSpacing: '-0.04em' }}
-        >
-          s
-        </span>
-        <span
-          className="font-display font-medium text-accent"
-          style={{ fontSize: `${height * 0.9}px`, marginLeft: '-0.04em' }}
-        >
-          .
-        </span>
+      <span role="img" aria-label={alt} className={`inline-block select-none ${className}`}>
+        <LogoMark height={height} />
       </span>
     )
   }
 
-  // SVG aspect ratio 600:200 = 3:1
-  const width = height * 3
+  const stacked = layout === 'stacked'
+  const nameSize = height * (stacked ? 0.26 : 0.36)
+  const tagSize = Math.max(9, height * (stacked ? 0.1 : 0.15))
 
   return (
-    <svg
+    <span
       role="img"
       aria-label={alt}
-      width={width}
-      height={height}
-      viewBox="0 0 600 200"
-      xmlns="http://www.w3.org/2000/svg"
-      className={`block select-none text-ink ${className}`}
-      style={{ color: 'currentColor' }}
+      className={`inline-flex select-none text-ink ${
+        stacked ? 'flex-col items-center text-center' : 'items-center'
+      } ${className}`}
+      style={{ gap: height * (stacked ? 0.22 : 0.24) }}
     >
-      {/* Icon mark */}
-      <g stroke="currentColor" strokeWidth="2" fill="none">
-        <rect x="20" y="40" width="100" height="100" />
-        <rect x="28" y="48" width="84" height="84" />
-        <line x1="30" y1="80" x2="110" y2="110" />
-        <circle cx="70" cy="95" r="3" fill="var(--accent)" stroke="none" />
-        <line x1="35" y1="120" x2="105" y2="120" />
-        <line x1="35" y1="128" x2="95" y2="128" />
-      </g>
-
-      {/* MS wordmark */}
-      <text
-        x="160"
-        y="110"
-        fontFamily="'Fraunces', 'Times New Roman', serif"
-        fontSize="80"
-        fontWeight="500"
-        fill="currentColor"
+      <LogoMark height={height} />
+      <span
+        aria-hidden
+        className={`flex flex-col ${stacked ? 'items-center' : 'items-start'}`}
+        style={{ lineHeight: 1.05 }}
       >
-        MS
-      </text>
-
-      {/* Divider line */}
-      <line
-        x1="160"
-        y1="125"
-        x2="500"
-        y2="125"
-        stroke="currentColor"
-        strokeWidth="1"
-      />
-
-      {/* Subtitle */}
-      <text
-        x="160"
-        y="155"
-        fontFamily="'Inter', sans-serif"
-        fontSize="18"
-        letterSpacing="3"
-        fill="currentColor"
-      >
-        INTERIOR DESIGN
-      </text>
-    </svg>
+        <span
+          className="font-display font-medium whitespace-nowrap"
+          style={{ fontSize: nameSize }}
+        >
+          Melany Santiesteban
+        </span>
+        <span
+          className="uppercase text-muted"
+          style={{
+            fontSize: tagSize,
+            letterSpacing: '0.3em',
+            marginRight: stacked ? '-0.3em' : 0,
+            marginTop: nameSize * 0.3,
+          }}
+        >
+          Portafolio
+        </span>
+      </span>
+    </span>
   )
 }

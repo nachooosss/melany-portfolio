@@ -173,7 +173,7 @@ export default function Hero() {
 
       <nav className="relative z-10 max-content w-full flex items-center justify-center md:justify-between">
         <div className="flex items-center gap-5">
-          <Logo height={96} />
+          <Logo height={72} />
         </div>
         <div className="hidden md:flex items-center gap-8 text-sm text-muted">
           <a href="#about" className="link-underline hover:text-ink transition-colors">
@@ -310,7 +310,7 @@ export default function Hero() {
                 style={{
                   inset: '-22px 22px 22px -22px',
                   background:
-                    'repeating-linear-gradient(45deg, rgba(156,107,79,0.06) 0 2px, transparent 2px 8px)',
+                    'repeating-linear-gradient(45deg, rgba(91, 30, 30,0.06) 0 2px, transparent 2px 8px)',
                 }}
               />
 
@@ -320,7 +320,7 @@ export default function Hero() {
                 className="absolute border border-line"
                 style={{
                   inset: '18px -18px -18px 18px',
-                  background: 'rgba(156, 107, 79, 0.12)',
+                  background: 'rgba(91, 30, 30, 0.12)',
                   boxShadow: '0 20px 60px -30px rgba(28,25,23,0.35)',
                 }}
               />

@@ -121,7 +121,7 @@ export default function ProjectsCarousel() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(245,241,236,0.85) 0%, rgba(245,241,236,0.6) 50%, rgba(245,241,236,0.9) 100%)',
+              'linear-gradient(180deg, rgba(244, 241, 236,0.85) 0%, rgba(244, 241, 236,0.6) 50%, rgba(244, 241, 236,0.9) 100%)',
           }}
         />
       </div>
@@ -154,7 +154,7 @@ export default function ProjectsCarousel() {
                   style={{
                     inset: '-22px 22px 22px -22px',
                     background:
-                      'repeating-linear-gradient(45deg, rgba(156,107,79,0.06) 0 2px, transparent 2px 8px)',
+                      'repeating-linear-gradient(45deg, rgba(91, 30, 30,0.06) 0 2px, transparent 2px 8px)',
                   }}
                 />
 
@@ -164,7 +164,7 @@ export default function ProjectsCarousel() {
                   className="absolute border border-line"
                   style={{
                     inset: '18px -18px -18px 18px',
-                    background: 'rgba(156, 107, 79, 0.12)',
+                    background: 'rgba(91, 30, 30, 0.12)',
                     boxShadow: '0 20px 60px -30px rgba(28,25,23,0.35)',
                   }}
                 />

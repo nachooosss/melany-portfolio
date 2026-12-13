@@ -154,9 +154,9 @@ function SingleImage({
         aria-hidden
         animate={{
           boxShadow: [
-            '0 8px 20px -8px rgba(156,107,79,0.45)',
-            '0 12px 28px -8px rgba(156,107,79,0.65)',
-            '0 8px 20px -8px rgba(156,107,79,0.45)',
+            '0 8px 20px -8px rgba(91, 30, 30,0.45)',
+            '0 12px 28px -8px rgba(91, 30, 30,0.65)',
+            '0 8px 20px -8px rgba(91, 30, 30,0.45)',
           ],
         }}
         transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
@@ -218,7 +218,7 @@ function CollageGrid({
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{
           background:
-            'linear-gradient(180deg, rgba(156,107,79,0.0) 40%, rgba(156,107,79,0.55) 100%)',
+            'linear-gradient(180deg, rgba(91, 30, 30,0.0) 40%, rgba(91, 30, 30,0.55) 100%)',
         }}
       />
       <span
@@ -237,9 +237,9 @@ function CollageGrid({
         aria-hidden
         animate={{
           boxShadow: [
-            '0 8px 20px -8px rgba(156,107,79,0.45)',
-            '0 12px 28px -8px rgba(156,107,79,0.65)',
-            '0 8px 20px -8px rgba(156,107,79,0.45)',
+            '0 8px 20px -8px rgba(91, 30, 30,0.45)',
+            '0 12px 28px -8px rgba(91, 30, 30,0.65)',
+            '0 8px 20px -8px rgba(91, 30, 30,0.45)',
           ],
         }}
         transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
@@ -327,7 +327,7 @@ function StepCard({
             style={{
               fontSize: 'clamp(4rem, 10vw, 8rem)',
               letterSpacing: '-0.05em',
-              textShadow: '0 30px 60px rgba(156, 107, 79, 0.18)',
+              textShadow: '0 30px 60px rgba(91, 30, 30, 0.18)',
             }}
           >
             {step.number}
@@ -448,7 +448,7 @@ function StepCard({
                 ? '-22px -22px 22px 22px'
                 : '-22px 22px 22px -22px',
               background:
-                'repeating-linear-gradient(45deg, rgba(156,107,79,0.06) 0 2px, transparent 2px 8px)',
+                'repeating-linear-gradient(45deg, rgba(91, 30, 30,0.06) 0 2px, transparent 2px 8px)',
             }}
           />
           <motion.div
@@ -466,7 +466,7 @@ function StepCard({
               inset: reverse
                 ? '18px 18px -18px -18px'
                 : '18px -18px -18px 18px',
-              background: 'rgba(156, 107, 79, 0.10)',
+              background: 'rgba(91, 30, 30, 0.10)',
               boxShadow: '0 20px 60px -30px rgba(28,25,23,0.35)',
             }}
           />

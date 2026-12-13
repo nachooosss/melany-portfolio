@@ -46,10 +46,10 @@ export default function StickyNav() {
             className="relative max-content"
             style={{
               background:
-                'linear-gradient(180deg, rgba(224, 206, 176, 0.88) 0%, rgba(201, 185, 163, 0.92) 100%)',
+                'linear-gradient(180deg, rgba(236, 230, 220, 0.88) 0%, rgba(220, 207, 187, 0.92) 100%)',
               backdropFilter: 'blur(22px) saturate(160%)',
               WebkitBackdropFilter: 'blur(22px) saturate(160%)',
-              border: '1px solid rgba(156, 107, 79, 0.35)',
+              border: '1px solid rgba(91, 30, 30, 0.35)',
               boxShadow:
                 '0 30px 70px -25px rgba(77, 52, 30, 0.35), 0 8px 24px -8px rgba(77, 52, 30, 0.18), inset 0 1px 0 rgba(255, 253, 248, 0.45)',
             }}
@@ -60,7 +60,7 @@ export default function StickyNav() {
               className="absolute top-0 left-0 right-0 h-[2px]"
               style={{
                 background:
-                  'linear-gradient(90deg, rgba(156,107,79,0) 0%, rgba(156,107,79,1) 25%, rgba(156,107,79,1) 75%, rgba(156,107,79,0) 100%)',
+                  'linear-gradient(90deg, rgba(91, 30, 30,0) 0%, rgba(91, 30, 30,1) 25%, rgba(91, 30, 30,1) 75%, rgba(91, 30, 30,0) 100%)',
               }}
             />
 
@@ -92,7 +92,7 @@ export default function StickyNav() {
                 aria-label="Volver al inicio"
                 className="flex items-center gap-4 text-ink group"
               >
-                <Logo height={64} />
+                <Logo height={44} />
               </a>
 
               <ul className="hidden md:flex items-center gap-8 text-[13px] text-ink/80 font-medium">
@@ -119,10 +119,10 @@ export default function StickyNav() {
                 className="group relative inline-flex items-center gap-2 px-5 py-3 text-[11px] uppercase tracking-[0.2em] font-medium text-bg transition-colors overflow-hidden"
                 style={{
                   background:
-                    'linear-gradient(135deg, rgba(156,107,79,1) 0%, rgba(128,82,57,1) 100%)',
+                    'linear-gradient(135deg, rgba(91, 30, 30,1) 0%, rgba(53, 1, 0,1) 100%)',
                   boxShadow:
-                    '0 14px 30px -12px rgba(156, 107, 79, 0.55), inset 0 1px 0 rgba(245, 241, 236, 0.18)',
-                  border: '1px solid rgba(156, 107, 79, 0.8)',
+                    '0 14px 30px -12px rgba(91, 30, 30, 0.55), inset 0 1px 0 rgba(244, 241, 236, 0.18)',
+                  border: '1px solid rgba(91, 30, 30, 0.8)',
                 }}
               >
                 <span

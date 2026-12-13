@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="6" fill="#9C6B4F"/>
-  <rect x="9" y="9" width="46" height="46" fill="none" stroke="#1C1917" stroke-width="1.4"/>
-  <rect x="12" y="12" width="40" height="40" fill="none" stroke="#1C1917" stroke-width="0.7" opacity="0.55"/>
-  <text x="32" y="44" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="500" fill="#1C1917" text-anchor="middle">MS</text>
+  <rect width="64" height="64" rx="8" fill="#F4F1EC"/>
+  <g transform="translate(13 12) scale(0.1108)" fill="#5B1E1E">
+    <path d="M0 0H100V165L38.5 113H0Z"/>
+    <path d="M0 124H34L100 180V361H0Z"/>
+    <path d="M226 94H340V293H240V103H226V213H156L135 195.5Z"/>
+    <path d="M240 302H340V361H240Z"/>
+  </g>
 </svg>

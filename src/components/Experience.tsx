@@ -179,7 +179,7 @@ function YearBlock({
           style={{
             inset: '-22px 22px 22px -22px',
             background:
-              'repeating-linear-gradient(45deg, rgba(156,107,79,0.06) 0 2px, transparent 2px 8px)',
+              'repeating-linear-gradient(45deg, rgba(91, 30, 30,0.06) 0 2px, transparent 2px 8px)',
           }}
         />
 
@@ -189,7 +189,7 @@ function YearBlock({
           className="absolute border border-line pointer-events-none"
           style={{
             inset: '18px -18px -18px 18px',
-            background: 'rgba(156, 107, 79, 0.12)',
+            background: 'rgba(91, 30, 30, 0.12)',
             boxShadow: '0 20px 60px -30px rgba(28,25,23,0.35)',
           }}
         />
@@ -207,7 +207,7 @@ function YearBlock({
           >
             <span
               className="text-[10px] uppercase tracking-[0.3em] mb-3"
-              style={{ color: 'rgba(245, 241, 236, 0.85)' }}
+              style={{ color: 'rgba(244, 241, 236, 0.85)' }}
             >
               {project.category}
             </span>
@@ -216,7 +216,7 @@ function YearBlock({
               className="font-display font-medium leading-[0.85]"
               style={{
                 fontSize: 'clamp(4.5rem, 11vw, 9rem)',
-                color: '#F2EBDC',
+                color: '#F4F1EC',
                 textShadow: '0 4px 20px rgba(0, 0, 0, 0.45)',
               }}
             >
@@ -227,7 +227,7 @@ function YearBlock({
               <span
                 className="font-display italic text-lg md:text-xl"
                 style={{
-                  color: '#F2EBDC',
+                  color: '#F4F1EC',
                   textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)',
                 }}
               >
@@ -238,9 +238,9 @@ function YearBlock({
                   align === 'right' ? 'end' : 'start'
                 }`}
                 style={{
-                  color: '#F2EBDC',
+                  color: '#F4F1EC',
                   background: 'rgba(28, 25, 23, 0.55)',
-                  border: '1px solid rgba(245, 241, 236, 0.4)',
+                  border: '1px solid rgba(244, 241, 236, 0.4)',
                   backdropFilter: 'blur(6px)',
                 }}
               >

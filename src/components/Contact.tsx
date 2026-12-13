@@ -54,10 +54,10 @@ export default function Contact() {
               x: magnet.x,
               y: magnet.y,
               background:
-                'linear-gradient(135deg, rgba(156,107,79,1) 0%, rgba(128,82,57,1) 100%)',
-              border: '1px solid rgba(156, 107, 79, 0.9)',
+                'linear-gradient(135deg, rgba(91, 30, 30,1) 0%, rgba(53, 1, 0,1) 100%)',
+              border: '1px solid rgba(91, 30, 30, 0.9)',
               boxShadow:
-                '0 24px 50px -18px rgba(156, 107, 79, 0.55), 0 6px 16px -6px rgba(28, 25, 23, 0.18), inset 0 1px 0 rgba(245, 241, 236, 0.18)',
+                '0 24px 50px -18px rgba(91, 30, 30, 0.55), 0 6px 16px -6px rgba(28, 25, 23, 0.18), inset 0 1px 0 rgba(244, 241, 236, 0.18)',
             }}
             className="group relative inline-flex items-center gap-4 pl-6 pr-7 py-5 text-bg overflow-hidden self-center md:self-start"
           >

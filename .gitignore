@@ -10,3 +10,6 @@ dist-ssr
 .env.*
 !.env.example
 .vercel
+
+# Material de referencia local (no se publica ni se sube a git)
+referencia/

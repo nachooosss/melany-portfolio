@@ -65,7 +65,7 @@ export default function App() {
             </div>
             <div className="flex flex-col md:flex-row items-center md:items-center justify-between gap-6 text-center md:text-left">
               <div className="flex items-center gap-4">
-                <Logo height={68} />
+                <Logo height={52} />
               </div>
               <p className="text-sm text-muted">
                 © 2026 {cv.personal.name} · Diseñado y desarrollado con cuidado.

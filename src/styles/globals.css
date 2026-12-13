@@ -3,12 +3,23 @@
 @tailwind utilities;
 
 :root {
-  --bg: #F5F1EC;
+  /* === Paleta oficial — Manual de Marca === */
+  --wine: #5B1E1E;        /* 1. Vino Profundo — uso principal en fondos claros */
+  --wine-deep: #350100;   /* Vino del isologo (archivo vectorial del manual) */
+  --terracotta: #C56A4B;  /* 2. Terracota — acento cálido y terrenal */
+  --olive: #6F7262;       /* 3. Verde Olivo — conexión natural y orgánica */
+  --taupe: #8B7A67;       /* 4. Taupe — neutral cálido y sofisticado */
+  --sand: #DCCFBB;        /* 5. Arena — base neutra y luminosa */
+  --cream: #F4F1EC;       /* Claro — fondo de las variaciones 6–9 */
+  --brass: #9E7B4C;       /* Latón cepillado (aprox., muestreado del manual) */
+
+  /* === Tokens semánticos usados por la web === */
+  --bg: var(--cream);
   --surface: #FFFFFF;
-  --ink: #1C1917;
-  --muted: #6B5F55;
-  --accent: #9C6B4F;
-  --line: #C9B9A3;
+  --ink: #1C1917;         /* ≈ SW 6990 Caviar */
+  --muted: #6B5F55;       /* taupe oscurecido: mantiene contraste AA en texto */
+  --accent: var(--wine);
+  --line: var(--sand);
 }
 
 html {
@@ -90,13 +101,13 @@ svg {
   pointer-events: none;
   background-image: linear-gradient(
     180deg,
-    #F2EBDC 0%,
-    #EDDFC8 18%,
-    #E6D2B4 36%,
-    #DDC6A3 52%,
-    #E6D2B4 70%,
-    #EDDFC8 85%,
-    #F2EBDC 100%
+    #F4F1EC 0%,
+    #EEE8DF 18%,
+    #E6DDCF 36%,
+    #DCCFBB 52%,
+    #E6DDCF 70%,
+    #EEE8DF 85%,
+    #F4F1EC 100%
   );
   background-size: 100% 300%;
   background-repeat: no-repeat;
@@ -138,8 +149,8 @@ svg {
   pointer-events: none;
   background-image: radial-gradient(
     ellipse 70vw 60vh at 50% 40%,
-    rgba(156, 107, 79, 0.14) 0%,
-    rgba(156, 107, 79, 0) 60%
+    rgba(91, 30, 30, 0.14) 0%,
+    rgba(91, 30, 30, 0) 60%
   );
   background-size: 100% 260%;
   background-repeat: no-repeat;
@@ -225,7 +236,7 @@ svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(245, 241, 236, 0.55);
+  background: rgba(244, 241, 236, 0.55);
   backdrop-filter: blur(2px);
 }
 
@@ -281,7 +292,7 @@ svg {
   font-family: 'Fraunces', serif;
   font-weight: 500;
   font-size: clamp(8rem, 22vw, 18rem);
-  color: rgba(156, 107, 79, 0.18);
+  color: rgba(91, 30, 30, 0.18);
   opacity: 1;
   line-height: 0.85;
   letter-spacing: -0.04em;
@@ -461,9 +472,9 @@ svg {
   transition: opacity 0.6s ease;
   background: radial-gradient(
     circle 420px at var(--mx, 50%) var(--my, 50%),
-    rgba(156, 107, 79, 0.18) 0%,
-    rgba(156, 107, 79, 0.08) 30%,
-    rgba(156, 107, 79, 0) 60%
+    rgba(91, 30, 30, 0.18) 0%,
+    rgba(91, 30, 30, 0.08) 30%,
+    rgba(91, 30, 30, 0) 60%
   );
   mix-blend-mode: multiply;
 }
@@ -529,13 +540,13 @@ svg {
   left: -28px;
   width: 56px;
   height: 56px;
-  background: #F5F1EC;
+  background: #F4F1EC;
   color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 1px solid rgba(156, 107, 79, 0.45);
+  border: 1px solid rgba(91, 30, 30, 0.45);
   box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.55),
     0 4px 12px -3px rgba(0, 0, 0, 0.3);
   /* Contra-rota para mantener icono+label derechos en pantalla */
@@ -548,7 +559,7 @@ svg {
 .menu-radial li.primary a {
   background: var(--accent);
   color: var(--bg);
-  border-color: rgba(245, 241, 236, 0.35);
+  border-color: rgba(244, 241, 236, 0.35);
 }
 
 .menu-radial li a:active {
@@ -570,7 +581,7 @@ svg {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: #F2EBDC;
+  color: #F4F1EC;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
   pointer-events: none;
   font-weight: 500;
@@ -587,10 +598,10 @@ svg {
   display: flex;
   justify-content: center;
   align-items: center;
-  border: 1px solid rgba(245, 241, 236, 0.4);
-  box-shadow: 0 20px 50px -10px rgba(156, 107, 79, 0.7),
+  border: 1px solid rgba(244, 241, 236, 0.4);
+  box-shadow: 0 20px 50px -10px rgba(91, 30, 30, 0.7),
     0 6px 16px -4px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(245, 241, 236, 0.2);
+    inset 0 1px 0 rgba(244, 241, 236, 0.2);
   cursor: pointer;
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -676,7 +687,7 @@ svg {
   height: 88px;
   top: calc(100% - 110px);
   z-index: 4;
-  border: 1.5px solid rgba(245, 241, 236, 0.9);
+  border: 1.5px solid rgba(244, 241, 236, 0.9);
   border-radius: 2px;
   filter: grayscale(50%) brightness(0.95);
   box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.55);
@@ -770,7 +781,7 @@ svg {
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: var(--ink);
-  background: rgba(245, 241, 236, 0.95);
+  background: rgba(244, 241, 236, 0.95);
   border: 1px solid rgba(28, 25, 23, 0.1);
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -795,7 +806,7 @@ svg {
   justify-content: center;
   width: 40px;
   height: 40px;
-  background: rgba(245, 241, 236, 0.95);
+  background: rgba(244, 241, 236, 0.95);
   color: var(--ink);
   border: 1px solid var(--line);
   transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease;
@@ -829,9 +840,9 @@ svg {
 .skeleton-shimmer {
   background: linear-gradient(
     100deg,
-    rgba(201, 185, 163, 0.25) 25%,
-    rgba(201, 185, 163, 0.55) 50%,
-    rgba(201, 185, 163, 0.25) 75%
+    rgba(220, 207, 187, 0.25) 25%,
+    rgba(220, 207, 187, 0.55) 50%,
+    rgba(220, 207, 187, 0.25) 75%
   );
   background-size: 220% 100%;
   animation: shimmer 1.6s ease-in-out infinite;
@@ -850,11 +861,11 @@ svg {
 .preloader-bg {
   background: linear-gradient(
     180deg,
-    #F2EBDC 0%,
-    #EDDFC8 30%,
-    #E6D2B4 55%,
-    #EDDFC8 80%,
-    #F2EBDC 100%
+    #F4F1EC 0%,
+    #EEE8DF 30%,
+    #E6DDCF 55%,
+    #EEE8DF 80%,
+    #F4F1EC 100%
   );
   background-size: 100% 200%;
   animation: preloader-pan 4s ease-in-out infinite alternate;

@@ -257,8 +257,8 @@ export default function FloatingContacts() {
                 }`}
                 style={{
                   border: primary
-                    ? '1px solid rgba(156, 107, 79, 0.9)'
-                    : '1px solid rgba(201, 185, 163, 0.9)',
+                    ? '1px solid rgba(91, 30, 30, 0.9)'
+                    : '1px solid rgba(220, 207, 187, 0.9)',
                   boxShadow: shadow,
                 }}
               >
@@ -292,7 +292,7 @@ export default function FloatingContacts() {
           aria-label="Volver al inicio"
           className="group flex items-center justify-center h-16 w-16 bg-bg/95 backdrop-blur-md hover:bg-accent transition-colors"
           style={{
-            border: '1px solid rgba(201, 185, 163, 0.9)',
+            border: '1px solid rgba(220, 207, 187, 0.9)',
             boxShadow: shadow,
           }}
         >
@@ -320,9 +320,9 @@ export default function FloatingContacts() {
           whileTap={{ scale: 0.9 }}
           className="relative flex items-center justify-center h-14 w-14 rounded-full bg-accent text-bg"
           style={{
-            border: '1px solid rgba(156, 107, 79, 0.9)',
+            border: '1px solid rgba(91, 30, 30, 0.9)',
             boxShadow:
-              '0 18px 40px -12px rgba(156, 107, 79, 0.6), 0 6px 14px -4px rgba(28, 25, 23, 0.25)',
+              '0 18px 40px -12px rgba(91, 30, 30, 0.6), 0 6px 14px -4px rgba(28, 25, 23, 0.25)',
           }}
         >
           <motion.span
