@@ -41,9 +41,7 @@ function PagerCard({ p, dir, delay }: { p: Proyecto; dir: 'prev' | 'next'; delay
             decoding="async"
           />
         </span>
-        <span className="pager-meta">
-          {p.numero} / {p.categoria}
-        </span>
+        <span className="pager-meta">{p.categoria}</span>
         <span className="pager-title">{nombreDe(p)}</span>
         <span className="pager-sub">{p.resumen}</span>
       </Link>

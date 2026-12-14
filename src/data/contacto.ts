@@ -43,9 +43,9 @@ export const canales: Record<CanalId, Canal> = {
   },
   instagram: {
     id: 'instagram',
-    label: 'Instagram · @mavee__design',
+    label: 'Instagram · @mavedesign_',
     corto: 'Instagram',
-    href: 'https://www.instagram.com/mavee__design/',
+    href: 'https://www.instagram.com/mavedesign_/',
     externo: true,
   },
   linkedin: {

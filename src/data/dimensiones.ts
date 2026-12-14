@@ -26,7 +26,7 @@ export const dimensiones: Record<string, [number, number]> = {
   '/proyectos/filomena/planta.webp': [842, 1307],
   '/proyectos/filomena/salon.webp': [1664, 936],
   '/proyectos/filomena/terraza.webp': [1664, 936],
-  '/proyectos/olive-retreat/axonometria.webp': [2000, 1123],
+  '/proyectos/olive-retreat/axonometria.webp': [1448, 1086],
   '/proyectos/olive-retreat/cama.webp': [1672, 940],
   '/proyectos/olive-retreat/general.webp': [1580, 889],
   '/proyectos/olive-retreat/textiles.webp': [1672, 941],

@@ -461,7 +461,7 @@ export const proyectos: Proyecto[] = [
       etiqueta: 'Distribución',
       foto: {
         src: img('olive-retreat', 'axonometria'),
-        alt: '02 / Vista axonométrica',
+        alt: 'Dormitorio Bauhaus en tonos oliva y crema — vista axonométrica',
         caption: '02 / Vista axonométrica',
         nota: 'Modelo espacial',
       },

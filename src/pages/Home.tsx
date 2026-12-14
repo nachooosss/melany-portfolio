@@ -109,24 +109,44 @@ function Intro() {
 }
 
 function Indice() {
-  const categorias = [...new Set(proyectos.map((p) => p.categoria))].join(' · ')
+  const reduce = useReducedMotion()
   return (
-    <section className="contents editorial-index" id="proyectos">
+    <section className="contents" id="proyectos">
       <RuleReveal>
         <span className="eyebrow">Contenido / Portafolio</span>
         <span className="folio">2026 · {String(proyectos.length).padStart(2, '0')} ediciones</span>
       </RuleReveal>
-      <div className="sumario-heading">
-        <RevealLines lines={[{ text: <>Índice <i>de proyectos.</i></> }]} />
-        <Reveal as="span" className="sumario-count" delay={0.2}>
-          01 — {String(proyectos.length).padStart(2, '0')}
-          <br />
-          {categorias}
-        </Reveal>
-      </div>
+
+      {/* Índice tipográfico: único lugar donde los proyectos van numerados */}
+      <nav className="indice" aria-label="Índice de proyectos">
+        <RevealLines lines={[{ text: 'Índice' }]} className="indice-title" />
+        <ol className="indice-list">
+          {proyectos.map((p, i) => (
+            <motion.li
+              key={p.slug}
+              initial={reduce ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+              transition={{ duration: 0.7, delay: 0.08 * i, ease: EASE_OUT_EXPO }}
+            >
+              <Link to={`/proyectos/${p.slug}`} className="indice-item">
+                <span className="indice-num" aria-hidden>
+                  {p.numero}
+                </span>
+                <span className="indice-name">{nombreDe(p)}</span>
+                <span className="indice-cat">{p.categoria}</span>
+                <span className="indice-arrow" aria-hidden>
+                  ↗
+                </span>
+              </Link>
+            </motion.li>
+          ))}
+        </ol>
+      </nav>
+
       <div className="contents-grid">
         {proyectos.map((p, i) => (
-          <Carpeta key={p.slug} proyecto={p} delay={i === 0 ? 0 : ((i - 1) % 2) * 0.12} />
+          <Carpeta key={p.slug} proyecto={p} delay={(i % 2) * 0.12} />
         ))}
       </div>
     </section>
@@ -156,13 +176,12 @@ function Carpeta({ proyecto: p, delay }: { proyecto: Proyecto; delay: number }) 
 
   return (
     <motion.div
-      className="sumario-cell"
       initial={reduce ? false : { opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
       transition={{ duration: 1, delay, ease: EASE_OUT_EXPO }}
     >
-      <Link ref={ref} className="project-link sumario-item" to={`/proyectos/${p.slug}`}>
+      <Link ref={ref} className="project-link" to={`/proyectos/${p.slug}`}>
         <div className="folder-cover">
           <span aria-hidden className="folder-sheet" />
           <div className="folder-front">
@@ -177,24 +196,17 @@ function Carpeta({ proyecto: p, delay }: { proyecto: Proyecto; delay: number }) 
             />
           </div>
         </div>
-        <div className="sumario-info">
-          <span aria-hidden className="sumario-number">
-            {p.numero}
+        <div className="entry-meta">
+          <span>{p.categoria}</span>
+          <span className="folder-action">
+            Abrir proyecto
+            <span aria-hidden className="folder-arrow">
+              ↗
+            </span>
           </span>
-          <div className="sumario-copy">
-            <h3>{nombreDe(p)}</h3>
-            <p>{p.resumen}</p>
-            <div className="entry-meta">
-              <span>{p.categoria}</span>
-              <span className="folder-action">
-                Abrir proyecto
-                <span aria-hidden className="folder-arrow">
-                  ↗
-                </span>
-              </span>
-            </div>
-          </div>
         </div>
+        <h3>{nombreDe(p)}</h3>
+        <p>{p.resumen}</p>
       </Link>
     </motion.div>
   )
@@ -210,10 +222,6 @@ function Stack() {
       </RuleReveal>
       <div className="section-head">
         <RevealLines lines={[{ text: 'Herramientas' }, { text: 'de trabajo.', italic: true }]} />
-        <Reveal as="p" delay={0.2}>
-          Las herramientas con las que cada proyecto pasa de la planimetría técnica al modelado,
-          la visualización fotorrealista y la postproducción final.
-        </Reveal>
       </div>
       <ul className="stack-grid">
         {stack.map((h, i) => {

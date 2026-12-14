@@ -277,43 +277,28 @@ section[tabindex='-1']:focus{outline:none}
 .menu-radial li a,.menu-radial li button{width:52px;height:52px;top:-26px;left:-26px}
 
 /* ==========================================================================
-   Índice de proyectos (sumario editorial) — diseño de Melany_Portafolio_Olive_Retreat.html
-   El primer proyecto ocupa las dos columnas; cada ítem lleva su número grande.
+   Índice tipográfico de proyectos (único lugar numerado) + tarjetas
    ========================================================================== */
-.editorial-index{padding-top:64px;padding-bottom:70px}
-.editorial-index .rule{margin-bottom:22px}
-.sumario-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:44px}
-.sumario-heading h2{font-size:clamp(44px,6.5vw,94px)}
-.sumario-heading h2 i{font-weight:400}
-.sumario-count{font-size:10px;text-transform:uppercase;letter-spacing:.15em;line-height:1.9;color:var(--muted);text-align:right;flex-shrink:0}
-.editorial-index .contents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 42px;margin:0}
-.sumario-cell{min-width:0}
-.sumario-item{display:block;min-width:0;border-top:1px solid var(--rule);padding-top:22px}
-.sumario-cell:first-child{grid-column:1/-1}
-.sumario-cell:first-child .sumario-item{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:38px}
-.sumario-item .folder-cover{margin-top:17px}
-.sumario-info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:19px;align-items:start;margin-top:18px}
-.sumario-number{font-family:var(--serif);font-size:clamp(42px,5.4vw,78px);line-height:.85;letter-spacing:-.07em;color:var(--wine);font-style:italic;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.sumario-item:is(:hover,:focus-visible) .sumario-number{transform:translateX(4px)}
-.sumario-copy h3{font-size:clamp(25px,3.3vw,46px);margin:0 0 7px;line-height:1.04}
-.sumario-copy p{font-size:16px;line-height:1.35;margin:0 0 12px;color:var(--muted)}
-.sumario-copy .entry-meta{padding:9px 0 0;border-bottom:0;border-top:1px solid var(--rule);font-size:10px;letter-spacing:.09em}
-.sumario-cell:first-child .sumario-info{grid-template-columns:1fr;gap:15px;margin:0}
-.sumario-cell:first-child .sumario-number{font-size:clamp(72px,9vw,135px)}
-.sumario-cell:first-child h3{font-size:clamp(36px,4.5vw,66px)}
+.indice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,5vw,80px);align-items:start;margin:10px 0 80px}
+.indice-title{font-size:clamp(52px,7vw,104px);line-height:1;margin:0}
+.indice-list{list-style:none;margin:0;padding:0}
+.indice-item{display:grid;grid-template-columns:52px minmax(0,1fr) auto 22px;align-items:baseline;gap:14px;padding:18px 0 16px;border-bottom:1px solid var(--rule);color:var(--wine);transition:padding-left .35s cubic-bezier(.2,.7,.2,1),background .3s}
+.indice-num{font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.indice-name{font-family:var(--serif);font-size:clamp(22px,2.3vw,32px);line-height:1.15;letter-spacing:-.02em}
+.indice-cat{font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
+.indice-arrow{font-size:14px;opacity:.35;transition:opacity .3s,transform .3s}
+.indice-item:is(:hover,:focus-visible){padding-left:10px}
+.indice-item:is(:hover,:focus-visible) .indice-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.indice-item:is(:hover,:focus-visible) .indice-cat{opacity:1;transform:none}
+.indice-item:is(:hover,:focus-visible) .indice-arrow{opacity:1;transform:translate(2px,-2px)}
 @media(max-width:750px){
-  .editorial-index{padding-top:45px;padding-bottom:45px}
-  .sumario-heading{align-items:start;flex-direction:column;gap:10px;margin-bottom:24px}
-  .sumario-count{text-align:left}
-  .editorial-index .contents-grid{grid-template-columns:1fr;gap:30px}
-  .sumario-cell:first-child{grid-column:auto}
-  .sumario-cell:first-child .sumario-item{display:block}
-  .sumario-cell:first-child .sumario-info{grid-template-columns:auto minmax(0,1fr);gap:14px;margin-top:18px}
-  .sumario-cell:first-child .sumario-number{font-size:clamp(42px,10vw,68px)}
-  .sumario-cell:first-child h3{font-size:clamp(25px,7vw,40px)}
-  .sumario-copy .entry-meta{font-size:9px}
-  .sumario-number{font-size:45px}
+  .indice{grid-template-columns:1fr;gap:18px;margin-bottom:50px}
+  .indice-item{grid-template-columns:40px minmax(0,1fr) 18px;padding:14px 0 12px}
+  .indice-cat{display:none}
 }
+/* Tarjetas de proyecto: títulos moderados, sin numeración */
+.contents .project-link h3{font-size:clamp(24px,2.4vw,34px);line-height:1.1;margin:12px 0 6px}
+.contents .project-link p{font-size:16px;color:var(--muted)}
 
 /* Láminas técnicas sin marco blanco (diseño actualizado) */
 .plate,.plate .photo{background:transparent;border:0;border-radius:0;box-shadow:none}
@@ -332,3 +317,27 @@ section[tabindex='-1']:focus{outline:none}
 .stack-nivel{font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);margin:2px 0 2px}
 .stack{padding:64px 0 20px}
 @media(max-width:750px){.stack{padding:45px 0 10px}}
+
+/* ==========================================================================
+   Barra de navegación fija al hacer scroll (escritorio) — rescatada de la web anterior
+   ========================================================================== */
+.sticky-bar{display:none;position:fixed;top:14px;left:0;right:0;z-index:55;pointer-events:none}
+.sticky-inner{max-width:1550px;margin:auto;padding:0 clamp(22px,5vw,90px)}
+.sticky-panel{position:relative;pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:13px 26px;background:linear-gradient(180deg,rgba(247,243,235,.9) 0%,rgba(236,228,216,.94) 100%);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(91,30,30,.28);box-shadow:0 26px 60px -26px rgba(53,30,20,.35),0 8px 22px -10px rgba(53,30,20,.18),inset 0 1px 0 rgba(255,253,248,.5)}
+.sticky-strip{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,rgba(91,30,30,0) 0%,var(--wine) 25%,var(--wine) 75%,rgba(91,30,30,0) 100%)}
+.sticky-tick{position:absolute;width:10px;height:10px;border-color:rgba(91,30,30,.7);border-style:solid;border-width:0}
+.sticky-tick.tl{top:6px;left:6px;border-top-width:1px;border-left-width:1px}
+.sticky-tick.tr{top:6px;right:6px;border-top-width:1px;border-right-width:1px}
+.sticky-tick.bl{bottom:6px;left:6px;border-bottom-width:1px;border-left-width:1px}
+.sticky-tick.br{bottom:6px;right:6px;border-bottom-width:1px;border-right-width:1px}
+.sticky-panel .name{font-size:18px;color:var(--wine)}
+.sticky-panel .name .logo-mark{height:26px}
+.sticky-nav{align-items:center}
+.sticky-nav>a:first-child{display:inline}
+.sticky-cv{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;background:var(--wine);color:var(--paper)!important;letter-spacing:.14em;transition:background .25s}
+.sticky-cv:hover{background:var(--ink);text-decoration:none!important}
+@media(min-width:900px){
+  .sticky-bar{display:block}
+  /* Las secciones no quedan tapadas por la barra al llegar por un ancla */
+  main section[id]{scroll-margin-top:96px}
+}
