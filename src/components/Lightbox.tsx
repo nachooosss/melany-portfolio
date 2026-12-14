@@ -1,35 +1,58 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { X, ChevronLeft, ChevronRight } from 'lucide-react'
-import { useEffect } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useSwipe } from '../hooks/useSwipe'
 import { EASE_OUT_EXPO } from '../constants/animation'
+import type { Foto } from '../data/proyectos'
 
-export type LightboxItem = {
-  src: string
-  alt: string
-  caption?: string
+type Ctx = { open: (src: string) => void }
+const GalleryContext = createContext<Ctx>({ open: () => {} })
+
+/** Abre el visor con la imagen indicada (por src). */
+export const useGallery = () => useContext(GalleryContext)
+
+/**
+ * Provee un visor a pantalla completa para un conjunto de fotos.
+ * Navegación con flechas, teclado (← → Esc) y swipe en móvil.
+ */
+export function GalleryProvider({ fotos, children }: { fotos: Foto[]; children: ReactNode }) {
+  const [index, setIndex] = useState<number | null>(null)
+
+  const open = useCallback(
+    (src: string) => {
+      const i = fotos.findIndex((f) => f.src === src)
+      setIndex(i >= 0 ? i : null)
+    },
+    [fotos],
+  )
+  const close = useCallback(() => setIndex(null), [])
+  const prev = useCallback(() => setIndex((i) => (i === null ? i : Math.max(0, i - 1))), [])
+  const next = useCallback(
+    () => setIndex((i) => (i === null ? i : Math.min(fotos.length - 1, i + 1))),
+    [fotos.length],
+  )
+
+  return (
+    <GalleryContext.Provider value={{ open }}>
+      {children}
+      <Lightbox fotos={fotos} index={index} onClose={close} onPrev={prev} onNext={next} />
+    </GalleryContext.Provider>
+  )
 }
 
 type Props = {
-  open: boolean
-  items: LightboxItem[]
-  index: number
+  fotos: Foto[]
+  index: number | null
   onClose: () => void
   onPrev: () => void
   onNext: () => void
 }
 
-export default function Lightbox({
-  open,
-  items,
-  index,
-  onClose,
-  onPrev,
-  onNext,
-}: Props) {
+function Lightbox({ fotos, index, onClose, onPrev, onNext }: Props) {
+  const isOpen = index !== null
+
   useEffect(() => {
-    if (!open) return
+    if (!isOpen) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
       if (e.key === 'ArrowLeft') onPrev()
@@ -42,144 +65,69 @@ export default function Lightbox({
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = prevOverflow
     }
-  }, [open, onClose, onPrev, onNext])
+  }, [isOpen, onClose, onPrev, onNext])
 
-  // Swipe horizontal en mobile
-  const swipe = useSwipe({
-    onSwipeLeft: () => index < items.length - 1 && onNext(),
-    onSwipeRight: () => index > 0 && onPrev(),
-  })
+  const swipe = useSwipe({ onSwipeLeft: onNext, onSwipeRight: onPrev })
 
   if (typeof document === 'undefined') return null
+  const foto = index !== null ? fotos[index] : null
 
   return createPortal(
     <AnimatePresence>
-      {open && (
+      {foto && index !== null && (
         <motion.div
           key="lightbox"
+          className="lb"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Vista ampliada"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center"
           onClick={onClose}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Vista ampliada"
-          style={{
-            background: 'rgba(28, 25, 23, 0.92)',
-            backdropFilter: 'blur(18px)',
-            WebkitBackdropFilter: 'blur(18px)',
-          }}
         >
-          {/* Cerrar */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation()
-              onClose()
-            }}
-            aria-label="Cerrar"
-            className="absolute top-4 right-4 md:top-6 md:right-6 z-10 h-12 w-12 border border-bg/30 text-bg hover:bg-bg hover:text-ink transition-colors flex items-center justify-center"
-          >
-            <X size={20} strokeWidth={1.5} />
+          <button type="button" className="lb-close" aria-label="Cerrar imagen" onClick={onClose} autoFocus>
+            Cerrar ×
           </button>
 
-          {/* Flechas laterales — solo desktop */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation()
-              onPrev()
-            }}
-            disabled={index === 0}
-            aria-label="Anterior"
-            className="hidden md:flex absolute left-8 top-1/2 -translate-y-1/2 z-10 h-14 w-14 border border-bg/30 text-bg hover:bg-bg hover:text-ink transition-colors items-center justify-center disabled:opacity-30"
-          >
-            <ChevronLeft size={22} strokeWidth={1.5} />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation()
-              onNext()
-            }}
-            disabled={index === items.length - 1}
-            aria-label="Siguiente"
-            className="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 z-10 h-14 w-14 border border-bg/30 text-bg hover:bg-bg hover:text-ink transition-colors items-center justify-center disabled:opacity-30"
-          >
-            <ChevronRight size={22} strokeWidth={1.5} />
-          </button>
-
-          {/* Contenido centrado: imagen + paginación debajo */}
           <div
-            className="relative flex flex-col items-center gap-5 max-w-[92vw]"
+            className="lb-stage"
             onClick={(e) => e.stopPropagation()}
             onTouchStart={swipe.onTouchStart}
             onTouchEnd={swipe.onTouchEnd}
           >
             <AnimatePresence mode="wait">
               <motion.img
-                key={items[index].src}
-                src={items[index].src}
-                alt={items[index].alt}
-                initial={{ opacity: 0, scale: 0.94 }}
+                key={foto.src}
+                src={foto.src}
+                alt={foto.alt}
+                initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-                className="relative max-w-full max-h-[72vh] md:max-h-[80vh] object-contain shadow-2xl select-none"
+                exit={{ opacity: 0, scale: 0.985 }}
+                transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
                 draggable={false}
               />
             </AnimatePresence>
 
-            {items[index].caption && (
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={`cap-${items[index].src}`}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.3, delay: 0.1 }}
-                  className="font-display italic text-bg/90 text-sm md:text-base text-center px-4"
-                >
-                  {items[index].caption}
-                </motion.p>
-              </AnimatePresence>
-            )}
-
-            {/* Paginación debajo de la imagen */}
-            <div className="flex items-center gap-4 md:gap-5">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onPrev()
-                }}
-                disabled={index === 0}
-                aria-label="Anterior"
-                className="md:hidden flex items-center justify-center h-11 w-11 border border-bg/40 text-bg active:bg-bg active:text-ink transition-colors disabled:opacity-30"
-              >
-                <ChevronLeft size={20} strokeWidth={1.6} />
+            <div className="lb-bar">
+              <button type="button" className="lb-nav" onClick={onPrev} disabled={index === 0} aria-label="Imagen anterior">
+                ←
               </button>
-
-              <span className="text-bg text-xs md:text-sm uppercase tracking-[0.3em] font-mono whitespace-nowrap">
-                {String(index + 1).padStart(2, '0')}
-                <span className="opacity-50 mx-2">/</span>
-                {String(items.length).padStart(2, '0')}
+              <span className="lb-label">
+                {foto.caption}
+                <span className="lb-count">
+                  {String(index + 1).padStart(2, '0')} / {String(fotos.length).padStart(2, '0')}
+                </span>
               </span>
-
               <button
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onNext()
-                }}
-                disabled={index === items.length - 1}
-                aria-label="Siguiente"
-                className="md:hidden flex items-center justify-center h-11 w-11 border border-bg/40 text-bg active:bg-bg active:text-ink transition-colors disabled:opacity-30"
+                className="lb-nav"
+                onClick={onNext}
+                disabled={index === fotos.length - 1}
+                aria-label="Imagen siguiente"
               >
-                <ChevronRight size={20} strokeWidth={1.6} />
+                →
               </button>
             </div>
           </div>
