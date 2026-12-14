@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { EASE_OUT_EXPO, EASE_OVERSHOOT } from '../constants/animation'
 import { setIntroReady } from '../intro'
+import { lockScroll } from '../scrollLock'
 
 const MIN_SHOW_MS = 1500
 const MAX_SHOW_MS = 2000
@@ -25,7 +26,6 @@ export default function Preloader() {
   useEffect(() => {
     const start = performance.now()
     let done = false
-    document.body.style.overflow = 'hidden'
 
     const hide = () => {
       if (done) return
@@ -43,11 +43,14 @@ export default function Preloader() {
     }
   }, [reduce])
 
+  // Bloquea el scroll solo mientras se ve (con limpieza, apto para StrictMode)
   useEffect(() => {
-    if (!visible) {
-      document.body.style.overflow = ''
-      setIntroReady()
-    }
+    if (!visible) return
+    return lockScroll()
+  }, [visible])
+
+  useEffect(() => {
+    if (!visible) setIntroReady()
   }, [visible])
 
   return (

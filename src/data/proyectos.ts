@@ -29,6 +29,8 @@ export type Titulo2 = [string, string]
 export type Proyecto = {
   slug: string
   numero: string
+  /** Nombre corto (menú radial en móvil). */
+  corto: string
   /** "Comercial", "Gastronómico"… (tarjeta del índice) */
   categoria: string
   resumen: string
@@ -49,6 +51,8 @@ export type Proyecto = {
     foto?: Foto
     detalles: [Foto, Foto]
     paleta: Color[]
+    /** Muestrario de acabados (texturas, revestimientos, telas). */
+    acabados?: { texto: string; imagenes: string[] }
   }
   planos?: {
     regla: string
@@ -80,6 +84,7 @@ export const proyectos: Proyecto[] = [
   {
     slug: 'estampa',
     numero: '01',
+    corto: 'Estampa',
     categoria: 'Comercial',
     resumen: 'Moda, tecnología y gastronomía.',
     portada: img('estampa', 'general'),
@@ -141,6 +146,11 @@ export const proyectos: Proyecto[] = [
         { nombre: 'Beige', hex: '#e6d7bc' },
         { nombre: 'Bronce', hex: '#a48d70' },
       ],
+      acabados: {
+        texto:
+          'Revestimientos, telas y superficies seleccionados para el proyecto: terciopelos en vino y rosa, papeles tropicales, piedra translúcida, cerámica artesanal y maderas.',
+        imagenes: Array.from({ length: 27 }, (_, i) => `/proyectos/estampa/acabados/${String(i + 1).padStart(2, '0')}.webp`),
+      },
     },
     planos: {
       regla: 'Estampa House / Cuaderno técnico',
@@ -173,6 +183,7 @@ export const proyectos: Proyecto[] = [
   {
     slug: 'shake-shack',
     numero: '02',
+    corto: 'Shake Shack',
     categoria: 'Gastronómico',
     resumen: 'Dos marcas, una identidad espacial compartida.',
     portada: img('shake-shack', 'fachada'),
@@ -261,6 +272,7 @@ export const proyectos: Proyecto[] = [
   {
     slug: 'filomena',
     numero: '03',
+    corto: 'Filomena',
     categoria: 'Gastronómico',
     resumen: 'Una experiencia entre interior y paisaje.',
     portada: img('filomena', 'fachada'),
@@ -361,6 +373,7 @@ export const proyectos: Proyecto[] = [
   {
     slug: 'aurea',
     numero: '04',
+    corto: 'Áurea',
     categoria: 'Residencial',
     resumen: 'Una estancia entre luz y materia.',
     portada: img('aurea', 'general'),
@@ -393,16 +406,22 @@ export const proyectos: Proyecto[] = [
       titulo: ['Texturas que', 'dan carácter.'],
       texto:
         'Una paleta de verdes profundos, terracotas y maderas oscuras construye una atmósfera cálida, matizada por textiles claros y reflejos metálicos.',
+      foto: {
+        src: img('aurea', 'luz-natural'),
+        alt: '03 / Luz natural',
+        caption: '03 / Luz natural',
+        nota: 'La sala durante el día',
+      },
       detalles: [
         {
           src: img('aurea', 'textiles'),
-          alt: '03 / Textiles y acabados',
-          caption: '03 / Textiles y acabados',
+          alt: '04 / Textiles y acabados',
+          caption: '04 / Textiles y acabados',
         },
         {
           src: img('aurea', 'madera'),
-          alt: '04 / Detalle de madera',
-          caption: '04 / Detalle de madera',
+          alt: '05 / Detalle de madera',
+          caption: '05 / Detalle de madera',
         },
       ],
       paleta: [
@@ -415,11 +434,86 @@ export const proyectos: Proyecto[] = [
       ],
     },
   },
+  {
+    // BORRADOR: textos redactados a partir de los renders; pendientes de revisión.
+    slug: 'cuarto',
+    numero: '05',
+    corto: 'Cuarto',
+    categoria: 'Residencial',
+    resumen: 'Un dormitorio sereno con una nota gráfica.',
+    portada: img('cuarto', 'general'),
+    eyebrow: '05 / Interiorismo residencial',
+    titulo: ['Cuarto'],
+    tituloTamano: 'mid',
+    sub: 'Calma, textura y color en su justa medida.',
+    intro:
+      'Un dormitorio de tonos suaves donde el muro de acabado mineral, el verde salvia de los textiles y una composición de láminas de inspiración Bauhaus construyen un ambiente sereno con carácter propio.',
+    meta: 'Dormitorio · Diseño interior',
+    hero: {
+      src: img('cuarto', 'general'),
+      alt: '01 / Vista general',
+      caption: '01 / Vista general',
+      nota: 'Cuarto — Dormitorio',
+    },
+    concepto: {
+      foto: {
+        src: img('cuarto', 'laminas'),
+        alt: '02 / Composición gráfica',
+        caption: '02 / Composición gráfica',
+        nota: 'Láminas y luz de acento',
+      },
+      titulo: ['Una pared', 'que cuenta algo.'],
+      texto:
+        'Tres láminas de inspiración Bauhaus, iluminadas por un aplique de latón, aportan color y ritmo sobre el muro. El cabecero ondulado y las rayas verticales suavizan el conjunto.',
+      nota: 'Composición · Iluminación · Arte',
+    },
+    materialidad: {
+      regla: ['Cuarto / En detalle', '02 — Materialidad'],
+      titulo: ['Textiles', 'y luz cálida.'],
+      texto:
+        'Ropa de cama en verde salvia, cojines texturizados y madera clara equilibran la paleta neutra. El tocador con espejo iluminado completa el programa del espacio.',
+      foto: {
+        src: img('cuarto', 'isometrico'),
+        alt: '03 / Vista isométrica',
+        caption: '03 / Vista isométrica',
+        nota: 'Distribución del dormitorio',
+      },
+      detalles: [
+        {
+          src: img('cuarto', 'tocador'),
+          alt: '04 / Tocador y acceso',
+          caption: '04 / Tocador y acceso',
+          nota: 'Espejo retroiluminado',
+        },
+        {
+          src: img('cuarto', 'detalle'),
+          alt: '05 / Detalle de textiles',
+          caption: '05 / Detalle de textiles',
+          nota: 'Lino y verde salvia',
+        },
+      ],
+      paleta: [
+        { nombre: 'Muro mineral', hex: '#C4B8A8' },
+        { nombre: 'Lino', hex: '#B7A895' },
+        { nombre: 'Verde salvia', hex: '#A3A38B' },
+        { nombre: 'Madera', hex: '#7C5C43' },
+        { nombre: 'Naranja Bauhaus', hex: '#B74D28' },
+        { nombre: 'Sombra', hex: '#4A3F2F' },
+      ],
+    },
+  },
 ]
 
 /** Nombre completo del proyecto en una línea. */
 export const nombreDe = (p: Proyecto) =>
   p.titulo.join(' ') + (p.tituloEm ? ` ${p.tituloEm}` : '')
+
+/** Proyecto anterior y siguiente (circular) para la navegación entre proyectos. */
+export function vecinosDe(p: Proyecto) {
+  const i = proyectos.findIndex((x) => x.slug === p.slug)
+  const n = proyectos.length
+  return { anterior: proyectos[(i - 1 + n) % n], siguiente: proyectos[(i + 1) % n] }
+}
 
 export const getProyecto = (slug: string) => proyectos.find((p) => p.slug === slug)
 
@@ -428,6 +522,9 @@ export function galeriaDe(p: Proyecto): Foto[] {
   const fotos: Foto[] = [p.hero, p.concepto.foto]
   if (p.materialidad.foto) fotos.push(p.materialidad.foto)
   fotos.push(...p.materialidad.detalles)
+  p.materialidad.acabados?.imagenes.forEach((src, i) =>
+    fotos.push({ src, alt: `Acabado ${String(i + 1).padStart(2, '0')}`, caption: `Acabados · ${String(i + 1).padStart(2, '0')}` }),
+  )
   p.planos?.laminas.forEach((l) =>
     fotos.push({ src: l.src, alt: l.titulo, caption: `${l.codigo} · ${l.titulo}` }),
   )

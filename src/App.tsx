@@ -5,17 +5,10 @@ import Preloader from './components/Preloader'
 import QuickMenu, { type Acceso } from './components/QuickMenu'
 import Home from './pages/Home'
 import Proyecto from './pages/Proyecto'
-import { matchRoute, navigate, scrollToAnchor, takePendingAnchor, usePath } from './router'
-import { getProyecto, nombreDe, sitio, type Proyecto as ProyectoData } from './data/proyectos'
+import { matchRoute, navigate, scrollToAnchor, scrollToTop, takePendingAnchor, usePath } from './router'
+import { getProyecto, proyectos, type Proyecto as ProyectoData } from './data/proyectos'
+import { aplicarMeta, metaPara } from './seo'
 import { EASE_OUT_EXPO } from './constants/animation'
-
-const DESCRIPCION_HOME =
-  'Portafolio de interiores de Melany Santiesteban, Panamá. Proyectos comerciales, gastronómicos y residenciales: concepto, perspectivas y documentación técnica.'
-
-function setMeta(title: string, description: string) {
-  document.title = title
-  document.querySelector('meta[name="description"]')?.setAttribute('content', description)
-}
 
 export default function App() {
   const path = usePath()
@@ -27,13 +20,8 @@ export default function App() {
     if (route.name === 'proyecto' && !proyecto) history.replaceState(null, '', '/')
   }, [route, proyecto])
 
-  useEffect(() => {
-    if (proyecto) {
-      setMeta(`${nombreDe(proyecto)} — ${sitio.nombre}`, `${proyecto.sub} ${proyecto.intro}`)
-    } else {
-      setMeta(`${sitio.nombre} — Portafolio de interiores`, DESCRIPCION_HOME)
-    }
-  }, [proyecto])
+  // Título, descripción, URL canónica e imagen social según la vista
+  useEffect(() => aplicarMeta(metaPara(proyecto)), [proyecto])
 
   const key = proyecto ? proyecto.slug : 'home'
 
@@ -59,21 +47,26 @@ export default function App() {
   )
 }
 
-/** Accesos del menú rápido (móvil) según la vista actual. */
+/**
+ * Accesos del menú radial (móvil): inicio, cada proyecto (con su número)
+ * y contacto. En el inicio, "Inicio" sube arriba; en un proyecto, vuelve a la portada.
+ */
 function accesosPara(p?: ProyectoData): Acceso[] {
-  const ir = (id: string) => () => scrollToAnchor(id)
-  if (!p) {
-    return [
-      { label: 'Inicio', icono: 'inicio', ir: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
-      { label: 'Proyectos', icono: 'proyectos', ir: ir('proyectos') },
-      { label: 'Contacto', icono: 'contacto', ir: ir('contacto') },
-    ]
-  }
+  const aProyecto = (slug: string) => () => navigate(`/proyectos/${slug}`)
   return [
-    { label: 'Concepto', icono: 'concepto', ir: ir('concepto') },
-    { label: 'Materialidad', icono: 'materialidad', ir: ir('materialidad') },
-    ...(p.planos ? [{ label: 'Planos', icono: 'planos' as const, ir: ir('planos') }] : []),
-    { label: 'Índice', icono: 'indice', ir: () => navigate('/', 'proyectos') },
+    p
+      ? { label: 'Inicio', icono: 'inicio', ir: () => navigate('/') }
+      : { label: 'Inicio', icono: 'inicio', ir: scrollToTop },
+    ...proyectos.map((x) => ({
+      label: x.corto,
+      icono: 'proyectos' as const,
+      numero: x.numero,
+      actual: x.slug === p?.slug,
+      ir: x.slug === p?.slug ? scrollToTop : aProyecto(x.slug),
+    })),
+    p
+      ? { label: 'Contacto', icono: 'contacto', ir: () => navigate('/', 'contacto') }
+      : { label: 'Contacto', icono: 'contacto', ir: () => scrollToAnchor('contacto') },
   ]
 }
 

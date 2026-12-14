@@ -66,4 +66,13 @@
       <image:title>Áurea — Ritmo y luz</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://melany-portfolio-indol.vercel.app/proyectos/cuarto</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://melany-portfolio-indol.vercel.app/proyectos/cuarto/general.webp</image:loc>
+      <image:title>Cuarto — Vista general</image:title>
+    </image:image>
+  </url>
 </urlset>

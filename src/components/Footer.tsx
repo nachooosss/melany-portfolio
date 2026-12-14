@@ -1,4 +1,4 @@
-import { Link } from '../router'
+import { Link, scrollToTop } from '../router'
 import { sitio } from '../data/proyectos'
 import { canales, footerCanales, linkProps } from '../data/contacto'
 import { STROKE, iconoCanal } from './Icons'
@@ -33,7 +33,7 @@ export default function Footer({ tipo }: Props) {
           href="#top"
           onClick={(e) => {
             e.preventDefault()
-            window.scrollTo({ top: 0, behavior: 'smooth' })
+            scrollToTop()
           }}
         >
           Volver arriba ↑

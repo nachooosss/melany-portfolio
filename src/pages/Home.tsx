@@ -10,6 +10,9 @@ import { useIntroReady } from '../intro'
 import { dimensiones } from '../data/dimensiones'
 import { canales, linkProps, listaContacto } from '../data/contacto'
 import { STROKE, iconoCanal } from '../components/Icons'
+import { Download } from 'lucide-react'
+import { TECH_ICONS } from '../components/TechIcons'
+import { stack } from '../data/stack'
 
 /** Retardo base: la portada empieza a animarse mientras sube el telón del preloader. */
 const D = 0.25
@@ -21,12 +24,14 @@ export default function Home() {
         variant="home"
         nav={[
           { label: 'Proyectos', anchor: 'proyectos' },
+          { label: 'Herramientas', anchor: 'herramientas' },
           { label: 'Contacto', anchor: 'contacto' },
         ]}
       />
       <main>
         <Intro />
         <Indice />
+        <Stack />
         <Contacto />
         <Reveal as="p" className="endnote">
           {sitio.nota}
@@ -64,7 +69,7 @@ function Intro() {
         <Reveal as="p" immediate delay={D + 0.6}>
           {sitio.intro}
         </Reveal>
-        <Reveal immediate delay={D + 0.75}>
+        <Reveal immediate delay={D + 0.75} className="intro-actions">
           <a
             className="back-link"
             href="#proyectos"
@@ -74,6 +79,13 @@ function Intro() {
             }}
           >
             Explorar proyectos <span className="bounce">↓</span>
+          </a>
+          <a className="cv-btn" {...linkProps(canales.cv)}>
+            <Download size={16} strokeWidth={1.8} aria-hidden className="cv-btn-icon" />
+            Descargar CV
+            <span className="cv-btn-meta" aria-hidden>
+              PDF
+            </span>
           </a>
         </Reveal>
       </div>
@@ -152,7 +164,7 @@ function Carpeta({ proyecto: p, delay }: { proyecto: Proyecto; delay: number }) 
           <span aria-hidden className="folder-sheet" />
           <div className="folder-front">
             <img
-              alt={nombreDe(p)}
+              alt=""
               className="coverimg"
               src={p.portada}
               width={dimensiones[p.portada]?.[0]}
@@ -177,6 +189,50 @@ function Carpeta({ proyecto: p, delay }: { proyecto: Proyecto; delay: number }) 
         <p>{p.resumen}</p>
       </Link>
     </motion.div>
+  )
+}
+
+function Stack() {
+  const reduce = useReducedMotion()
+  return (
+    <section className="stack" id="herramientas">
+      <RuleReveal>
+        <span className="eyebrow">Herramientas / Stack de software</span>
+        <span className="folio">{String(stack.length).padStart(2, '0')} programas</span>
+      </RuleReveal>
+      <div className="section-head">
+        <RevealLines lines={[{ text: 'Del plano' }, { text: 'al render.', italic: true }]} />
+        <Reveal as="p" delay={0.2}>
+          Las herramientas con las que cada proyecto pasa de la planimetría técnica al modelado,
+          la visualización fotorrealista y la postproducción final.
+        </Reveal>
+      </div>
+      <ul className="stack-grid">
+        {stack.map((h, i) => {
+          const Icon = TECH_ICONS[h.nombre]
+          return (
+            <motion.li
+              key={h.nombre}
+              className="stack-item"
+              initial={reduce ? false : { opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+              transition={{ duration: 0.8, delay: i * 0.08, ease: EASE_OUT_EXPO }}
+            >
+              <span className="stack-num" aria-hidden>
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span className="stack-icon" aria-hidden>
+                <Icon size={38} strokeWidth={3.5} />
+              </span>
+              <span className="stack-name">{h.nombre}</span>
+              <span className="stack-uso">{h.uso}</span>
+              {h.certificado && <span className="stack-cert">{h.certificado}</span>}
+            </motion.li>
+          )
+        })}
+      </ul>
+    </section>
   )
 }
 

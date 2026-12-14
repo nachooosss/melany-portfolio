@@ -8,7 +8,15 @@ import { inertRoot, lockScroll } from '../scrollLock'
 import { scrollToTop, usePath } from '../router'
 
 /** Acceso de navegación (sección de la vista actual u otra vista). */
-export type Acceso = { label: string; icono: SeccionIcono; ir: () => void }
+export type Acceso = {
+  label: string
+  icono: SeccionIcono
+  ir: () => void
+  /** Si se indica, se muestra el número (p. ej. "03") en lugar del icono. */
+  numero?: string
+  /** Marca el acceso como la vista actual. */
+  actual?: boolean
+}
 
 type Props = {
   /** Accesos de navegación para el menú radial en móvil. */
@@ -120,7 +128,7 @@ function CanalBoton({ id, primario }: { id: CanalId; primario?: boolean }) {
 
 type RadialItem =
   | { key: string; label: string; Icon: (typeof iconoCanal)[CanalId]; primario?: boolean; canal: CanalId }
-  | { key: string; label: string; Icon: (typeof iconoCanal)[CanalId]; ir: () => void }
+  | { key: string; label: string; Icon: (typeof iconoCanal)[CanalId]; ir: () => void; numero?: string; actual?: boolean }
 
 function Radial({ open, onClose, accesos }: { open: boolean; onClose: () => void; accesos: Acceso[] }) {
   const firstRef = useRef<HTMLAnchorElement | HTMLButtonElement | null>(null)
@@ -152,13 +160,15 @@ function Radial({ open, onClose, accesos }: { open: boolean; onClose: () => void
 
   const items: RadialItem[] = [
     { key: 'whatsapp', label: canales.whatsapp.corto, Icon: iconoCanal.whatsapp, primario: true, canal: 'whatsapp' },
-    ...accesos.map((a) => ({ key: a.label, label: a.label, Icon: iconoSeccion[a.icono], ir: a.ir })),
+    ...accesos.map((a) => ({ key: a.label, label: a.label, Icon: iconoSeccion[a.icono], ir: a.ir, numero: a.numero, actual: a.actual })),
     { key: 'cv', label: 'CV', Icon: iconoCanal.cv, canal: 'cv' as const },
   ]
   const n = items.length
 
   const run = (ir: () => void) => {
+    if (!open) return
     skipRestore.current = true
+    ;(document.activeElement as HTMLElement | null)?.blur()
     onClose()
     // Espera a que se libere el scroll del body antes de desplazarse
     requestAnimationFrame(() => requestAnimationFrame(ir))
@@ -175,7 +185,7 @@ function Radial({ open, onClose, accesos }: { open: boolean; onClose: () => void
     >
       <div
         className={`menu-radial${open ? ' active' : ''}`}
-        style={{ ['--n' as string]: n } as CSSProperties}
+        style={{ ['--n' as string]: n, ['--r' as string]: n >= 8 ? '128px' : '108px' } as CSSProperties}
         onClick={(e) => e.stopPropagation()}
       >
         <ul>
@@ -183,7 +193,13 @@ function Radial({ open, onClose, accesos }: { open: boolean; onClose: () => void
             const style = { ['--i' as string]: i } as CSSProperties
             const content = (
               <>
-                <item.Icon size={22} strokeWidth={1.8} aria-hidden />
+                {'numero' in item && item.numero ? (
+                  <span className="menu-radial-num" aria-hidden>
+                    {item.numero}
+                  </span>
+                ) : (
+                  <item.Icon size={22} strokeWidth={1.8} aria-hidden />
+                )}
                 <span className="menu-radial-label">{item.label}</span>
               </>
             )
@@ -196,7 +212,13 @@ function Radial({ open, onClose, accesos }: { open: boolean; onClose: () => void
                     ref={ref}
                     aria-label={canales[item.canal].label}
                     tabIndex={open ? 0 : -1}
-                    onClick={onClose}
+                    onClick={(e) => {
+                      if (!open) {
+                        e.preventDefault()
+                        return
+                      }
+                      onClose()
+                    }}
                   >
                     {content}
                   </a>
@@ -204,7 +226,9 @@ function Radial({ open, onClose, accesos }: { open: boolean; onClose: () => void
                   <button
                     type="button"
                     ref={ref}
-                    aria-label={item.label}
+                    aria-label={item.numero ? `Proyecto ${item.numero}: ${item.label}` : item.label}
+                    aria-current={item.actual ? 'page' : undefined}
+                    className={item.actual ? 'is-current' : undefined}
                     tabIndex={open ? 0 : -1}
                     onClick={() => run(item.ir)}
                   >

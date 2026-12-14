@@ -13,3 +13,9 @@ dist-ssr
 
 # Material de referencia local (no se publica ni se sube a git)
 referencia/
+
+# Originales sin optimizar (pesados): no se publican, se convierten a public/proyectos/<slug>/*.webp
+public/proyectos/new/
+
+# Caché de TypeScript
+*.tsbuildinfo

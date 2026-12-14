@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   Briefcase,
   ChevronUp,
   Compass,
@@ -37,6 +38,7 @@ export const iconoSeccion = {
   materialidad: Layers,
   planos: FileText,
   indice: Briefcase,
+  siguiente: ArrowRight,
 } satisfies Record<string, LucideIcon>
 
 export type SeccionIcono = keyof typeof iconoSeccion

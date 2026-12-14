@@ -58,7 +58,7 @@ type LinesProps = {
 }
 
 const lineVariants: Variants = {
-  hidden: { y: '108%' },
+  hidden: { y: '150%' },
   shown: (i: number) => ({
     y: '0%',
     transition: { duration: 1.05, ease: EASE_OUT_EXPO, delay: i },
@@ -80,7 +80,7 @@ export function RevealLines({
   const reduce = useReducedMotion()
   const ready = useIntroReady()
   return (
-    <Tag className={className}>
+    <Tag className={className ? `lines ${className}` : 'lines'}>
       {lines.map((l, i) => {
         const content = l.italic ? <i>{l.text}</i> : l.text
         if (reduce) {

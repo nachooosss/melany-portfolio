@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useSwipe } from '../hooks/useSwipe'
 import { EASE_OUT_EXPO } from '../constants/animation'
 import type { Foto } from '../data/proyectos'
+import { inertRoot, lockScroll } from '../scrollLock'
 
 type Ctx = { open: (src: string) => void }
 const GalleryContext = createContext<Ctx>({ open: () => {} })
@@ -17,10 +18,14 @@ export const useGallery = () => useContext(GalleryContext)
  */
 export function GalleryProvider({ fotos, children }: { fotos: Foto[]; children: ReactNode }) {
   const [index, setIndex] = useState<number | null>(null)
+  /** Elemento que abrió el visor: recibe el foco al cerrar. Se captura en open()
+   *  porque el autoFocus del botón Cerrar ocurre antes de cualquier efecto. */
+  const openerRef = useRef<HTMLElement | null>(null)
 
   const open = useCallback(
     (src: string) => {
       const i = fotos.findIndex((f) => f.src === src)
+      openerRef.current = document.activeElement as HTMLElement | null
       setIndex(i >= 0 ? i : null)
     },
     [fotos],
@@ -35,7 +40,7 @@ export function GalleryProvider({ fotos, children }: { fotos: Foto[]; children: 
   return (
     <GalleryContext.Provider value={{ open }}>
       {children}
-      <Lightbox fotos={fotos} index={index} onClose={close} onPrev={prev} onNext={next} />
+      <Lightbox fotos={fotos} index={index} onClose={close} onPrev={prev} onNext={next} openerRef={openerRef} />
     </GalleryContext.Provider>
   )
 }
@@ -46,9 +51,10 @@ type Props = {
   onClose: () => void
   onPrev: () => void
   onNext: () => void
+  openerRef: MutableRefObject<HTMLElement | null>
 }
 
-function Lightbox({ fotos, index, onClose, onPrev, onNext }: Props) {
+function Lightbox({ fotos, index, onClose, onPrev, onNext, openerRef }: Props) {
   const isOpen = index !== null
 
   useEffect(() => {
@@ -59,13 +65,22 @@ function Lightbox({ fotos, index, onClose, onPrev, onNext }: Props) {
       if (e.key === 'ArrowRight') onNext()
     }
     document.addEventListener('keydown', onKey)
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prevOverflow
-    }
+    return () => document.removeEventListener('keydown', onKey)
   }, [isOpen, onClose, onPrev, onNext])
+
+  // Bloqueo de scroll + fondo inerte (el foco no sale del visor) y,
+  // al cerrar, devolver el foco a la foto que lo abrió.
+  useEffect(() => {
+    if (!isOpen) return
+    const unlock = lockScroll()
+    const uninert = inertRoot()
+    return () => {
+      unlock()
+      uninert()
+      const opener = openerRef.current
+      if (opener?.isConnected) opener.focus({ preventScroll: true })
+    }
+  }, [isOpen, openerRef])
 
   const swipe = useSwipe({ onSwipeLeft: onNext, onSwipeRight: onPrev })
 
@@ -111,10 +126,10 @@ function Lightbox({ fotos, index, onClose, onPrev, onNext }: Props) {
             </AnimatePresence>
 
             <div className="lb-bar">
-              <button type="button" className="lb-nav" onClick={onPrev} disabled={index === 0} aria-label="Imagen anterior">
+              <button type="button" className="lb-nav" onClick={onPrev} aria-disabled={index === 0} aria-label="Imagen anterior">
                 ←
               </button>
-              <span className="lb-label">
+              <span className="lb-label" aria-live="polite" aria-atomic="true">
                 {foto.caption}
                 <span className="lb-count">
                   {String(index + 1).padStart(2, '0')} / {String(fotos.length).padStart(2, '0')}
@@ -124,7 +139,7 @@ function Lightbox({ fotos, index, onClose, onPrev, onNext }: Props) {
                 type="button"
                 className="lb-nav"
                 onClick={onNext}
-                disabled={index === fotos.length - 1}
+                aria-disabled={index === fotos.length - 1}
                 aria-label="Imagen siguiente"
               >
                 →

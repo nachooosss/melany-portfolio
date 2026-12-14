@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import type { ReactNode } from 'react'
 import { Link, scrollToAnchor } from '../router'
 import { LogoMark } from './Logo'
 import { sitio } from '../data/proyectos'
@@ -14,9 +15,11 @@ export type NavItem =
 type Props = {
   variant?: 'home' | 'proyecto'
   nav: NavItem[]
+  /** Elemento extra al final del nav (p. ej. selector de proyectos). */
+  extra?: ReactNode
 }
 
-export default function Header({ variant = 'proyecto', nav }: Props) {
+export default function Header({ variant = 'proyecto', nav, extra }: Props) {
   const reduce = useReducedMotion()
   const ready = useIntroReady()
   return (
@@ -49,6 +52,7 @@ export default function Header({ variant = 'proyecto', nav }: Props) {
             </a>
           ),
         )}
+        {extra}
       </nav>
     </motion.header>
   )

@@ -3,6 +3,8 @@ import { useMemo } from 'react'
 import Header, { type NavItem } from '../components/Header'
 import Footer from '../components/Footer'
 import Photo from '../components/Photo'
+import ProjectSwitcher from '../components/ProjectSwitcher'
+import ProjectPager from '../components/ProjectPager'
 import { GalleryProvider, useGallery } from '../components/Lightbox'
 import { ImageReveal, Reveal, RevealLines, RuleReveal, VIEWPORT } from '../components/Reveal'
 import { galeriaDe, type Color, type Lamina, type Proyecto as P, type Titulo2 } from '../data/proyectos'
@@ -19,7 +21,6 @@ export default function Proyecto({ proyecto: p }: { proyecto: P }) {
     { label: 'Concepto', anchor: 'concepto' },
     { label: 'Materialidad', anchor: 'materialidad' },
     ...(p.planos ? [{ label: 'Planos', anchor: 'planos' }] : []),
-    { label: 'Índice ↗', to: '/', anchor: 'proyectos' },
   ]
 
   const titulo = [
@@ -30,7 +31,7 @@ export default function Proyecto({ proyecto: p }: { proyecto: P }) {
   return (
     <GalleryProvider fotos={fotos}>
       <div className="wrap">
-        <Header nav={nav} />
+        <Header nav={nav} extra={<ProjectSwitcher actual={p} />} />
         <main>
           <section className="intro" id="concepto">
             <div>
@@ -89,6 +90,7 @@ export default function Proyecto({ proyecto: p }: { proyecto: P }) {
               <span className="folio">Tonos de referencia</span>
             </RuleReveal>
             <Paleta colores={p.materialidad.paleta} />
+            {p.materialidad.acabados && <Acabados {...p.materialidad.acabados} />}
           </section>
 
           {p.planos && (
@@ -114,6 +116,7 @@ export default function Proyecto({ proyecto: p }: { proyecto: P }) {
               </Reveal>
             </section>
           )}
+          <ProjectPager actual={p} />
         </main>
         <Footer tipo="proyecto" />
       </div>
@@ -145,6 +148,40 @@ function Paleta({ colores }: { colores: Color[] }) {
           </motion.span>
         </div>
       ))}
+    </div>
+  )
+}
+
+function Acabados({ texto, imagenes }: { texto: string; imagenes: string[] }) {
+  const { open } = useGallery()
+  const reduce = useReducedMotion()
+  return (
+    <div className="acabados">
+      <RuleReveal>
+        <span className="eyebrow">Acabados</span>
+        <span className="folio">Muestrario · {imagenes.length} materiales</span>
+      </RuleReveal>
+      <Reveal as="p" className="acabados-texto">
+        {texto}
+      </Reveal>
+      <ul className="acabados-grid">
+        {imagenes.map((src, i) => {
+          const n = String(i + 1).padStart(2, '0')
+          return (
+            <motion.li
+              key={src}
+              initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.6, delay: (i % 9) * 0.04, ease: EASE_OUT_EXPO }}
+            >
+              <button type="button" className="acabado" aria-label={`Ampliar acabado ${n}`} onClick={() => open(src)}>
+                <img src={src} alt={`Acabado ${n}`} loading="lazy" decoding="async" />
+              </button>
+            </motion.li>
+          )
+        })}
+      </ul>
     </div>
   )
 }
