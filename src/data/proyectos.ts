@@ -43,7 +43,15 @@ export type Proyecto = {
   intro: string
   meta: string
   hero: Foto
-  concepto: { foto: Foto; titulo: Titulo2; texto: string; nota: string }
+  concepto: {
+    foto: Foto
+    titulo: Titulo2
+    texto: string
+    nota: string
+    /** Etiqueta de la sección (por defecto "El concepto"). Si se indica, se
+     *  añade al menú del proyecto con su propia ancla. */
+    etiqueta?: string
+  }
   materialidad: {
     regla: [string, string]
     titulo: Titulo2
@@ -51,8 +59,8 @@ export type Proyecto = {
     foto?: Foto
     detalles: [Foto, Foto]
     paleta: Color[]
-    /** Muestrario de acabados (texturas, revestimientos, telas). */
-    acabados?: { texto: string; imagenes: string[] }
+    /** Foto a todo el ancho después de los detalles. */
+    fotoFinal?: Foto
   }
   planos?: {
     regla: string
@@ -77,7 +85,7 @@ export const sitio = {
       'Interesada en integrarme a equipos de diseño y arquitectura donde pueda aportar mi mirada creativa y seguir desarrollando mi práctica profesional.',
   },
   nota:
-    'Visualizaciones de propuestas académicas y conceptuales con postproducción asistida por IA. No corresponden a fotografías de obras ejecutadas.',
+    'Visualizaciones de propuestas académicas y conceptuales con postproducción. No corresponden a fotografías de obras ejecutadas.',
 }
 
 export const proyectos: Proyecto[] = [
@@ -146,11 +154,6 @@ export const proyectos: Proyecto[] = [
         { nombre: 'Beige', hex: '#e6d7bc' },
         { nombre: 'Bronce', hex: '#a48d70' },
       ],
-      acabados: {
-        texto:
-          'Revestimientos, telas y superficies seleccionados para el proyecto: terciopelos en vino y rosa, papeles tropicales, piedra translúcida, cerámica artesanal y maderas.',
-        imagenes: Array.from({ length: 27 }, (_, i) => `/proyectos/estampa/acabados/${String(i + 1).padStart(2, '0')}.webp`),
-      },
     },
     planos: {
       regla: 'Estampa House / Cuaderno técnico',
@@ -435,70 +438,70 @@ export const proyectos: Proyecto[] = [
     },
   },
   {
-    // BORRADOR: textos redactados a partir de los renders; pendientes de revisión.
-    slug: 'cuarto',
+    slug: 'olive-retreat',
     numero: '05',
-    corto: 'Cuarto',
+    corto: 'Olive Retreat',
     categoria: 'Residencial',
-    resumen: 'Un dormitorio sereno con una nota gráfica.',
-    portada: img('cuarto', 'general'),
+    resumen: 'Un espacio personal entre calma y color.',
+    portada: img('olive-retreat', 'general'),
     eyebrow: '05 / Interiorismo residencial',
-    titulo: ['Cuarto'],
+    titulo: ['Olive', 'Retreat'],
     tituloTamano: 'mid',
-    sub: 'Calma, textura y color en su justa medida.',
+    sub: 'Un espacio para volver a uno mismo.',
     intro:
-      'Un dormitorio de tonos suaves donde el muro de acabado mineral, el verde salvia de los textiles y una composición de láminas de inspiración Bauhaus construyen un ambiente sereno con carácter propio.',
-    meta: 'Dormitorio · Diseño interior',
+      'Una propuesta de rediseño personal que reúne descanso, organización y una identidad visual propia. Los tonos neutros y el verde salvia dialogan con la geometría de las láminas de inspiración Bauhaus.',
+    meta: 'Rediseño residencial · Diseño interior',
     hero: {
-      src: img('cuarto', 'general'),
-      alt: '01 / Vista general',
-      caption: '01 / Vista general',
-      nota: 'Cuarto — Dormitorio',
+      src: img('olive-retreat', 'general'),
+      alt: '01 / Perspectiva general',
+      caption: '01 / Perspectiva general',
+      nota: 'Área de descanso',
     },
     concepto: {
+      etiqueta: 'Distribución',
       foto: {
-        src: img('cuarto', 'laminas'),
-        alt: '02 / Composición gráfica',
-        caption: '02 / Composición gráfica',
-        nota: 'Láminas y luz de acento',
+        src: img('olive-retreat', 'axonometria'),
+        alt: '02 / Vista axonométrica',
+        caption: '02 / Vista axonométrica',
+        nota: 'Modelo espacial',
       },
-      titulo: ['Una pared', 'que cuenta algo.'],
+      titulo: ['El espacio', 'cotidiano.'],
       texto:
-        'Tres láminas de inspiración Bauhaus, iluminadas por un aplique de latón, aportan color y ritmo sobre el muro. El cabecero ondulado y las rayas verticales suavizan el conjunto.',
-      nota: 'Composición · Iluminación · Arte',
+        'La cama y el tocador definen dos ámbitos complementarios. El mobiliario compacto, los espejos y las superficies claras ayudan a mantener una lectura visual ordenada del dormitorio.',
+      nota: 'Descanso · Organización · Mobiliario',
     },
     materialidad: {
-      regla: ['Cuarto / En detalle', '02 — Materialidad'],
-      titulo: ['Textiles', 'y luz cálida.'],
+      regla: ['Habitación / En detalle', '02 — Materialidad'],
+      titulo: ['Calma, luz', 'y contraste.'],
       texto:
-        'Ropa de cama en verde salvia, cojines texturizados y madera clara equilibran la paleta neutra. El tocador con espejo iluminado completa el programa del espacio.',
-      foto: {
-        src: img('cuarto', 'isometrico'),
-        alt: '03 / Vista isométrica',
-        caption: '03 / Vista isométrica',
-        nota: 'Distribución del dormitorio',
-      },
+        'La madera, los textiles en verde suave y el revestimiento de franjas se equilibran con la iluminación cálida. Los acentos gráficos introducen color sin dominar el ambiente.',
       detalles: [
         {
-          src: img('cuarto', 'tocador'),
-          alt: '04 / Tocador y acceso',
-          caption: '04 / Tocador y acceso',
-          nota: 'Espejo retroiluminado',
+          src: img('olive-retreat', 'cama'),
+          alt: '03 / Cabecero y arte',
+          caption: '03 / Cabecero y arte',
+          nota: 'Luz de acento',
         },
         {
-          src: img('cuarto', 'detalle'),
-          alt: '05 / Detalle de textiles',
-          caption: '05 / Detalle de textiles',
-          nota: 'Lino y verde salvia',
+          src: img('olive-retreat', 'tocador'),
+          alt: '04 / Tocador y espejos',
+          caption: '04 / Tocador y espejos',
+          nota: 'Iluminación integrada',
         },
       ],
+      fotoFinal: {
+        src: img('olive-retreat', 'textiles'),
+        alt: '05 / Textiles y textura',
+        caption: '05 / Textiles y textura',
+        nota: 'Detalle de ambientación',
+      },
       paleta: [
-        { nombre: 'Muro mineral', hex: '#C4B8A8' },
-        { nombre: 'Lino', hex: '#B7A895' },
-        { nombre: 'Verde salvia', hex: '#A3A38B' },
-        { nombre: 'Madera', hex: '#7C5C43' },
-        { nombre: 'Naranja Bauhaus', hex: '#B74D28' },
-        { nombre: 'Sombra', hex: '#4A3F2F' },
+        { nombre: 'Marfil', hex: '#E5DDCF' },
+        { nombre: 'Arena', hex: '#B4A18A' },
+        { nombre: 'Verde salvia', hex: '#A1A38D' },
+        { nombre: 'Olivo', hex: '#454831' },
+        { nombre: 'Madera', hex: '#96683D' },
+        { nombre: 'Terracota', hex: '#B8552B' },
       ],
     },
   },
@@ -522,9 +525,7 @@ export function galeriaDe(p: Proyecto): Foto[] {
   const fotos: Foto[] = [p.hero, p.concepto.foto]
   if (p.materialidad.foto) fotos.push(p.materialidad.foto)
   fotos.push(...p.materialidad.detalles)
-  p.materialidad.acabados?.imagenes.forEach((src, i) =>
-    fotos.push({ src, alt: `Acabado ${String(i + 1).padStart(2, '0')}`, caption: `Acabados · ${String(i + 1).padStart(2, '0')}` }),
-  )
+  if (p.materialidad.fotoFinal) fotos.push(p.materialidad.fotoFinal)
   p.planos?.laminas.forEach((l) =>
     fotos.push({ src: l.src, alt: l.titulo, caption: `${l.codigo} · ${l.titulo}` }),
   )

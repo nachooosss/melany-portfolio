@@ -23,15 +23,15 @@ export default function Home() {
       <Header
         variant="home"
         nav={[
-          { label: 'Proyectos', anchor: 'proyectos' },
           { label: 'Herramientas', anchor: 'herramientas' },
+          { label: 'Proyectos', anchor: 'proyectos' },
           { label: 'Contacto', anchor: 'contacto' },
         ]}
       />
       <main>
         <Intro />
-        <Indice />
         <Stack />
+        <Indice />
         <Contacto />
         <Reveal as="p" className="endnote">
           {sitio.nota}
@@ -109,22 +109,24 @@ function Intro() {
 }
 
 function Indice() {
+  const categorias = [...new Set(proyectos.map((p) => p.categoria))].join(' · ')
   return (
-    <section className="contents" id="proyectos">
+    <section className="contents editorial-index" id="proyectos">
       <RuleReveal>
-        <span className="eyebrow">Índice / Selección de proyectos</span>
+        <span className="eyebrow">Contenido / Portafolio</span>
         <span className="folio">2026 · {String(proyectos.length).padStart(2, '0')} ediciones</span>
       </RuleReveal>
-      <div className="section-head">
-        <RevealLines lines={[{ text: 'Proyectos' }, { text: 'seleccionados.', italic: true }]} />
-        <Reveal as="p" delay={0.2}>
-          Una colección de propuestas comerciales y residenciales. Cada edición reúne su concepto,
-          perspectivas y documentación disponible.
+      <div className="sumario-heading">
+        <RevealLines lines={[{ text: <>Índice <i>de proyectos.</i></> }]} />
+        <Reveal as="span" className="sumario-count" delay={0.2}>
+          01 — {String(proyectos.length).padStart(2, '0')}
+          <br />
+          {categorias}
         </Reveal>
       </div>
       <div className="contents-grid">
         {proyectos.map((p, i) => (
-          <Carpeta key={p.slug} proyecto={p} delay={(i % 2) * 0.12} />
+          <Carpeta key={p.slug} proyecto={p} delay={i === 0 ? 0 : ((i - 1) % 2) * 0.12} />
         ))}
       </div>
     </section>
@@ -154,12 +156,13 @@ function Carpeta({ proyecto: p, delay }: { proyecto: Proyecto; delay: number }) 
 
   return (
     <motion.div
+      className="sumario-cell"
       initial={reduce ? false : { opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
       transition={{ duration: 1, delay, ease: EASE_OUT_EXPO }}
     >
-      <Link ref={ref} className="project-link" to={`/proyectos/${p.slug}`}>
+      <Link ref={ref} className="project-link sumario-item" to={`/proyectos/${p.slug}`}>
         <div className="folder-cover">
           <span aria-hidden className="folder-sheet" />
           <div className="folder-front">
@@ -174,19 +177,24 @@ function Carpeta({ proyecto: p, delay }: { proyecto: Proyecto; delay: number }) 
             />
           </div>
         </div>
-        <div className="entry-meta">
-          <span>
-            {p.numero} / {p.categoria}
+        <div className="sumario-info">
+          <span aria-hidden className="sumario-number">
+            {p.numero}
           </span>
-          <span className="folder-action">
-            Abrir proyecto
-            <span aria-hidden className="folder-arrow">
-              ↗
-            </span>
-          </span>
+          <div className="sumario-copy">
+            <h3>{nombreDe(p)}</h3>
+            <p>{p.resumen}</p>
+            <div className="entry-meta">
+              <span>{p.categoria}</span>
+              <span className="folder-action">
+                Abrir proyecto
+                <span aria-hidden className="folder-arrow">
+                  ↗
+                </span>
+              </span>
+            </div>
+          </div>
         </div>
-        <h3>{nombreDe(p)}</h3>
-        <p>{p.resumen}</p>
       </Link>
     </motion.div>
   )
@@ -197,11 +205,11 @@ function Stack() {
   return (
     <section className="stack" id="herramientas">
       <RuleReveal>
-        <span className="eyebrow">Herramientas / Stack de software</span>
+        <span className="eyebrow">Software / Stack de trabajo</span>
         <span className="folio">{String(stack.length).padStart(2, '0')} programas</span>
       </RuleReveal>
       <div className="section-head">
-        <RevealLines lines={[{ text: 'Del plano' }, { text: 'al render.', italic: true }]} />
+        <RevealLines lines={[{ text: 'Herramientas' }, { text: 'de trabajo.', italic: true }]} />
         <Reveal as="p" delay={0.2}>
           Las herramientas con las que cada proyecto pasa de la planimetría técnica al modelado,
           la visualización fotorrealista y la postproducción final.
@@ -226,6 +234,7 @@ function Stack() {
                 <Icon size={38} strokeWidth={3.5} />
               </span>
               <span className="stack-name">{h.nombre}</span>
+              <span className="stack-nivel">{h.nivel}</span>
               <span className="stack-uso">{h.uso}</span>
               {h.certificado && <span className="stack-cert">{h.certificado}</span>}
             </motion.li>

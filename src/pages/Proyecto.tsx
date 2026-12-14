@@ -12,13 +12,21 @@ import { EASE_OUT_EXPO } from '../constants/animation'
 
 const D = 0.2
 
+/** "Distribución" -> "distribucion" (ancla). */
+const slugify = (t: string) =>
+  t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+
 const lineas = ([a, b]: Titulo2) => [{ text: a }, { text: b, italic: true }]
 
 export default function Proyecto({ proyecto: p }: { proyecto: P }) {
   const fotos = useMemo(() => galeriaDe(p), [p])
 
+  const etiqueta = p.concepto.etiqueta ?? 'El concepto'
+  const anclaConcepto = p.concepto.etiqueta ? slugify(p.concepto.etiqueta) : undefined
+
   const nav: NavItem[] = [
     { label: 'Concepto', anchor: 'concepto' },
+    ...(anclaConcepto ? [{ label: etiqueta, anchor: anclaConcepto }] : []),
     { label: 'Materialidad', anchor: 'materialidad' },
     ...(p.planos ? [{ label: 'Planos', anchor: 'planos' }] : []),
   ]
@@ -30,7 +38,7 @@ export default function Proyecto({ proyecto: p }: { proyecto: P }) {
 
   return (
     <GalleryProvider fotos={fotos}>
-      <div className="wrap">
+      <div className={`wrap proyecto-${p.slug}`}>
         <Header nav={nav} extra={<ProjectSwitcher actual={p} />} />
         <main>
           <section className="intro" id="concepto">
@@ -55,10 +63,10 @@ export default function Proyecto({ proyecto: p }: { proyecto: P }) {
 
           <Photo foto={p.hero} className="hero" priority />
 
-          <section className="feature">
+          <section className="feature" id={anclaConcepto}>
             <Photo foto={p.concepto.foto} />
             <div className="copy">
-              <Reveal className="eyebrow">El concepto</Reveal>
+              <Reveal className="eyebrow">{etiqueta}</Reveal>
               <RevealLines lines={lineas(p.concepto.titulo)} />
               <Reveal as="p" delay={0.15}>
                 {p.concepto.texto}
@@ -85,12 +93,12 @@ export default function Proyecto({ proyecto: p }: { proyecto: P }) {
               <Photo foto={p.materialidad.detalles[0]} />
               <Photo foto={p.materialidad.detalles[1]} />
             </div>
+            {p.materialidad.fotoFinal && <Photo foto={p.materialidad.fotoFinal} className="room-close" />}
             <RuleReveal>
               <span className="eyebrow">Paleta cromática</span>
               <span className="folio">Tonos de referencia</span>
             </RuleReveal>
             <Paleta colores={p.materialidad.paleta} />
-            {p.materialidad.acabados && <Acabados {...p.materialidad.acabados} />}
           </section>
 
           {p.planos && (
@@ -148,40 +156,6 @@ function Paleta({ colores }: { colores: Color[] }) {
           </motion.span>
         </div>
       ))}
-    </div>
-  )
-}
-
-function Acabados({ texto, imagenes }: { texto: string; imagenes: string[] }) {
-  const { open } = useGallery()
-  const reduce = useReducedMotion()
-  return (
-    <div className="acabados">
-      <RuleReveal>
-        <span className="eyebrow">Acabados</span>
-        <span className="folio">Muestrario · {imagenes.length} materiales</span>
-      </RuleReveal>
-      <Reveal as="p" className="acabados-texto">
-        {texto}
-      </Reveal>
-      <ul className="acabados-grid">
-        {imagenes.map((src, i) => {
-          const n = String(i + 1).padStart(2, '0')
-          return (
-            <motion.li
-              key={src}
-              initial={reduce ? false : { opacity: 0, scale: 0.94 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={VIEWPORT}
-              transition={{ duration: 0.6, delay: (i % 9) * 0.04, ease: EASE_OUT_EXPO }}
-            >
-              <button type="button" className="acabado" aria-label={`Ampliar acabado ${n}`} onClick={() => open(src)}>
-                <img src={src} alt={`Acabado ${n}`} loading="lazy" decoding="async" />
-              </button>
-            </motion.li>
-          )
-        })}
-      </ul>
     </div>
   )
 }
